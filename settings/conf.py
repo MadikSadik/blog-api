@@ -14,3 +14,5 @@ BLOG_DB_USER: str = config('BLOG_DB_USER', default='')
 BLOG_DB_PASSWORD: str = config('BLOG_DB_PASSWORD', default='')
 BLOG_DB_HOST: str = config('BLOG_DB_HOST', default='')
 BLOG_DB_PORT: str = config('BLOG_DB_PORT', default='')
+
+BLOG_REDIS_URL: str = config('BLOG_REDIS_URL', default='redis://localhost:6379/0')

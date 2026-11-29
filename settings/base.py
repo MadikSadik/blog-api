@@ -10,11 +10,13 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+from datetime import timedelta
 from pathlib import Path
 
 from django.http import HttpRequest
 from django.urls import reverse, reverse_lazy
 
+from apps.auths.constants import ACCESS_TOKEN_LIFETIME_MINUTES, REFRESH_TOKEN_LIFETIME_DAYS
 from apps.blog.constants import STATUS_DRAFT, STATUS_FILTER_PARAM, STATUS_PUBLISHED
 from settings import conf
 
@@ -66,6 +68,19 @@ REST_FRAMEWORK = {
     ),
 }
 
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=ACCESS_TOKEN_LIFETIME_MINUTES),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=REFRESH_TOKEN_LIFETIME_DAYS),
+}
+
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.redis.RedisCache',
+        'LOCATION': conf.BLOG_REDIS_URL,
+    }
+}
+
+CELERY_BROKER_URL = conf.BLOG_REDIS_URL
 
 
 MIDDLEWARE = [
@@ -138,11 +153,6 @@ STATIC_URL = 'static/'
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
 
 
 def published_tab_link(request: HttpRequest) -> str:
