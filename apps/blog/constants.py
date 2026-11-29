@@ -129,5 +129,5 @@ CATEGORIES_CACHE_KEY = 'categories'
 TAGS_CACHE_KEY = 'tags'
 CACHE_TIMEOUT = 60 * 10
 
-NEW_COMMENTS_SUBJECT = 'New comment on "{title}"'
+NEW_COMMENT_SUBJECT = 'New comment on "{title}"'
 NEW_COMMENT_MESSAGE = '{first_name} {last_name} wrote:\n\n{body}'
