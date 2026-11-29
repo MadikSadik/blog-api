@@ -11,3 +11,6 @@ known-first-party = ["apps", "settings"]
 [lint.isort.sections]
 drf = ["rest_framework", "rest_framework_simplejwt"]
 django = ["django"]
+
+[lint.per-file-ignores]
+"settings/env/*.py" = ["F403", "F405"]

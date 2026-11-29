@@ -58,8 +58,11 @@ INSTALLED_APPS = PROJECT_APPS + DJANGO_AND_THIRD_PARTY_APPS
 AUTH_USER_MODEL = 'auths.User'
 
 REST_FRAMEWORK = {
-    'DEFAULT_AUTHETIFICATION_CLASSES': (
-        'rest_framework_simplejwt.authentication.JWTAuthentification',
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+    'DEFAULT_PERMISSION_CLASSES': (
+        'rest_framework.permissions.IsAuthenticated',
     ),
 }
 
